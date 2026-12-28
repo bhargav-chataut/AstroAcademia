@@ -1,9 +1,17 @@
 # AstroAcademia · Prediction workspace
 
+## Using the workspace
+
+Open **Charts** for D1 and D9. Choose **Layers** for Blank, Isolate and bindus. **Overlay** adds moving planets to D1. Open any study module directly above the date bar. Use **Show charts** to keep the diagrams above that tool. Use **Hide charts** for more room.
+
+The study date, planet, extra division and birth offset follow you between modules. Notebook drafts survive module changes on the same chart. Record your entry before switching chart, changing entry type or reloading. Saved entries stay in this browser. **Library** opens separately so you can compare records without closing a draft.
+
+Choose **New chart** to enter a birth time in UTC or cast Prashna for the current moment. Strength needs a chart with coordinates. Historical records in the hosted edition have signs only.
+
 ## A reading from start to finish
 
-1. Choose **Practice**. The app draws an AA record and hides the name, profession, source link and previous notes. It keeps the chart, timing and age visible. This is a study aid, so someone who already knows the chart might recognize it.
-2. Click **Blank** to study the houses. Toggle it again, choose Saturn, and use **Rotate here**. A sign click moves the corresponding whole-sign house to the top. **Reset** restores the ordinary chart layers.
+1. Choose **Practice**. The private build draws an AA record. With no AA profiles, Practice draws a timed historical record. The app hides the name, profession, source link and previous notes. It keeps the chart, timing and age visible. This is a study aid, so someone who already knows the chart might recognize it.
+2. Open **Layers** and click **Blank** to study the houses. Toggle it again, choose Saturn, and use **Rotate here**. A sign click moves the corresponding whole-sign house to the top. **Reset** restores the ordinary chart layers.
 3. Keep D1 and D9 in view. Add D10 when working on a career event. Select a graha to follow it across the diagrams. Open **Rectify** and move one minute either way to see whether a conclusion depends on the recorded birth time.
 4. Choose a study date in UT. Open **Active dashas** to see the five Vimshottari periods. In **Dashas**, choose a parent period by its name and then the next level. Try the same date in Yogini or Kaal Chakra. In **Transits**, choose a moving body and a target, then jump to the next crossing.
 5. In **Notebook**, record one falsifiable claim with a target date, reasoning and confidence. Decide the test before revealing the identity. For a tournament, specify the event, the finish required and what counts as a withdrawal.

@@ -4,6 +4,17 @@ A browser-based workspace for Vedic chart study and blind prediction practice. D
 
 [Workspace guide, all 46 selections, calculation conventions and release plan](docs/WORKSPACE.md)
 
+## Working on one module
+
+Start with [the module registry](src/modules/index.tsx). Each study tool has a file in `src/modules/`. To add a tool, create its component, add its ID to `PanelId` and register its label, icon and render function. Pass only the props the tool needs. The menu and content panel follow the registry order.
+
+- [Desk](src/desk.tsx) renders the menu and keeps visited panels mounted for one profile.
+- [Workspace state](src/workspace/useWorkspace.ts) owns the active record, date, planet and layers. [Chart controls](src/workspace/Charts.tsx), [planet lens](src/workspace/PlanetLens.tsx) and [date controls](src/workspace/StudyDate.tsx) are independent views.
+- [Chart math](src/chart.ts), [period calculations](src/model.ts) and [ephemeris](src/sky.ts) remain separate from React.
+- [Practice](src/practice.tsx) handles search, record selection and browser storage. [Notebook](src/modules/Notebook.tsx) handles entries and scoring.
+
+After an edit, run `npm run check`. To check navigation, select Saturn and D10, change the day, type a Notebook draft, visit Dashas and return. Check the draft and chart settings. Start a new practice round and confirm that the prior draft and identity are hidden.
+
 ## Updating an existing checkout
 
 The data format has changed. Rebuild both the app and its data. Run this in a new terminal in the repo. If the original server is still running on port 8001, reload it after rebuilding.

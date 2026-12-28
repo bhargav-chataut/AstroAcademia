@@ -1,0 +1,262 @@
+body {
+  font-size: 1rem;
+}
+button,
+select,
+nav a,
+.form label,
+table,
+.planetrow button,
+dl > div,
+.period,
+.options label,
+.timebar .tight input,
+.timebar select {
+  font-size: 0.875rem;
+}
+p {
+  font-size: 1rem;
+}
+select,
+.timebar select,
+.toolbar select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23b8c6d4' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 27px;
+}
+nav.modules {
+  width: 100%;
+  height: auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.modules button {
+  position: relative;
+  min-height: 48px;
+  font-weight: 600;
+  gap: 8px;
+  border-radius: 8px 8px 0 0;
+}
+.modules button[aria-pressed="true"] {
+  color: var(--gold);
+  background: linear-gradient(0deg, #eec78a13, transparent);
+}
+.modules button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--gold);
+}
+.module-body {
+  margin-top: 16px;
+}
+.module-body h3:first-child {
+  margin-top: 0;
+}
+.headline {
+  padding-bottom: 14px;
+  gap: 14px;
+}
+.headline > div:first-child,
+.who {
+  min-width: 0;
+  max-width: 100%;
+}
+.who h1 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.titleline {
+  flex-wrap: wrap;
+}
+.layers {
+  border-left: 2px solid var(--gold);
+  padding-left: 12px;
+}
+.toolbar .right {
+  margin-left: auto;
+}
+.timebar > .line:first-child {
+  flex: 1 1 680px;
+}
+.timebar > .line:empty {
+  display: none;
+}
+.timebar .line {
+  min-width: 0;
+  max-width: 100%;
+}
+.timebar .tight input {
+  width: 218px;
+  max-width: 100%;
+  flex: 1;
+}
+.timebar .tight select,
+.timebar .tight button {
+  flex-shrink: 0;
+}
+.timebar input::-webkit-calendar-picker-indicator {
+  margin: 0;
+  padding: 0;
+}
+.timebar .tight {
+  width: min(100%, 400px);
+}
+.toolbar button {
+  font-size: 0.875rem;
+}
+.timebar .kicker,
+th {
+  font-size: 0.75rem;
+}
+.line.options label {
+  max-width: 100%;
+}
+@media (max-width: 970px) {
+  .modules button {
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 2px 11px;
+  }
+  .modules button svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+@media (max-width: 760px) {
+  nav.modules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 0;
+  }
+  .modules button {
+    min-width: 23%;
+    flex: 1;
+    min-height: 42px;
+    padding: 7px 2px;
+    font-size: 0.8125rem;
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .modules button[aria-pressed="true"] {
+    background: #312a23;
+    box-shadow: inset 0 0 0 1px #866f4c;
+  }
+  .modules button[aria-pressed="true"]::after {
+    display: none;
+  }
+  .modules button svg {
+    display: none;
+  }
+  .timebar .tight {
+    order: 3;
+    flex-basis: 100%;
+    width: 100%;
+  }
+  .timebar .tight input {
+    font-size: 0.8125rem;
+    width: 0;
+  }
+  .timebar .line:first-child {
+    width: 100%;
+  }
+  .timebar .line:first-child > button {
+    margin-left: auto;
+  }
+  .toolbar .right {
+    margin-left: 0;
+  }
+  .toolbar select,
+  .headline button:not(.who) {
+    font-size: 0.875rem;
+  }
+  header nav {
+    padding-block: 12px;
+  }
+  header .line {
+    gap: 4px;
+  }
+  .headline .wrap {
+    gap: 6px;
+  }
+  .headline button:not(.who) {
+    padding: 8px;
+  }
+  .rating {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 530px) {
+  header .info,
+  header .right svg,
+  .headline .wrap svg {
+    display: none;
+  }
+  header nav a,
+  header nav button {
+    padding: 7px;
+    font-size: 0.875rem;
+  }
+  .logo {
+    gap: 5px;
+  }
+  .logo svg {
+    width: 24px;
+  }
+  .headline button:not(.who) {
+    flex: 1;
+    padding-inline: 6px;
+  }
+  .headline .wrap {
+    width: 100%;
+  }
+  .timebar .tight select {
+    padding-left: 4px;
+    padding-right: 20px;
+    background-position: right 3px center;
+  }
+  .timebar .tight button {
+    padding-inline: 3px;
+  }
+  .timebar .tight input {
+    padding-inline: 2px;
+  }
+  .toolbar .line {
+    flex: 1;
+  }
+  .toolbar .line select {
+    flex: 1;
+  }
+  .toolbar button {
+    padding: 7px;
+  }
+}
+@media (max-width: 380px) {
+  header .logo svg {
+    display: none;
+  }
+  .modules button {
+    font-size: 0.75rem;
+  }
+  .timebar .tight {
+    flex-wrap: wrap;
+  }
+  .timebar .tight input {
+    min-width: 185px;
+  }
+  .timebar .tight select {
+    margin-left: auto;
+  }
+  .headline button:not(.who) {
+    font-size: 0.8125rem;
+  }
+}
