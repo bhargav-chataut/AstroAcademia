@@ -12,6 +12,7 @@ def prepare(path, private=False):
         featured=db.execute("""SELECT id,name,occupation,local,ut,place,rating,source,1,
            sun,moon,mars,mercury,jupiter,venus,saturn,rahu,ketu,asc
            FROM featured ORDER BY name!='Stephen Curry',name""").fetchall() if private else []
+        geo={r[0]:list(map(float,r[1:])) for r in db.execute("select id,latitude,longitude,offset_minutes from featured")} if private else {}
         rows=db.execute("""SELECT p.id,p.name,p.occupation,p.local,p.ut,
             trim(coalesce(p.place,'') || ' ' || coalesce(p.country,'')),
             null,'https://opengauquelin.org/downloads',cast(p.sport as int),
@@ -30,9 +31,9 @@ def prepare(path, private=False):
         key=hashlib.sha256(repr(group).encode()).hexdigest()[:12]
         write(key,group)
         for r in group:
-            index.append([r[1],r[2],r[5],r[8],r[9]!=None,key])
+            index.append([r[1],r[2],r[5],r[8],r[9]!=None,key,"".join("0123456789AB"[int(x//30)] for x in r[9:18]) if r[9]!=None else ""])
     write('search',index)
-    write('start',dict(total=len(rows)+len(featured),featured=featured,first=rows[0]))
+    write('start',dict(total=len(rows)+len(featured),featured=featured,first=rows[0],geo=geo))
     if private: Path('atlas.sqlite').write_bytes(blob)
     print(len(index),'historical and',len(featured),'featured records')
 

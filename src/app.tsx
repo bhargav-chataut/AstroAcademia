@@ -169,7 +169,7 @@ function get<T>(key: string, fallback: T): T {
   }
 }
 async function load<T>(key: string): Promise<T> {
-  const res = await fetch("/data/" + key + ".json");
+  const res = await fetch("./data/" + key + ".json");
   if (!res.ok) throw Error("Data unavailable");
   return res.json();
 }
@@ -267,6 +267,7 @@ function App({ start }: { start: Start }) {
             AstroAcademia
           </div>
           <nav>
+            <a href="./">Workspace</a>
             {[Library, Columns2, Bookmark].map((Icon, i) => {
               const label = ["Library", "Compare", "Saved"][i];
               return (
@@ -441,6 +442,19 @@ function App({ start }: { start: Start }) {
                     </button>
                   </div>
                   <div className="meta">
+                    {r[9] != null && (
+                      <a
+                        href="./"
+                        onClick={() =>
+                          sessionStorage.setItem(
+                            "astro.open",
+                            JSON.stringify(r),
+                          )
+                        }
+                      >
+                        Read chart ↗
+                      </a>
+                    )}
                     <span>
                       <Clock3 size={14} />
                       {r[3] || r[4] || "Unknown date"}{" "}
