@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
-import { X } from "lucide-react";
+import { panels, panelIds } from "../modules";
+import { Library, Info, Eye, EyeOff, Dices, X } from "lucide-react";
 import { utc, type Geo } from "../model";
 import { bodies } from "../chart";
 import { sky } from "../sky";
@@ -13,7 +14,7 @@ function LocationForm({
   const [lat, setLat] = useState(""),
     [lon, setLon] = useState(""),
     [msg, info] = useState("");
-  const [now, toggle] = useState(true);
+  const [now, toggle] = useState(false);
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
@@ -35,7 +36,7 @@ function LocationForm({
       <h2>{now ? "Prashna" : "New chart"}</h2>
       <div className="line options">
         <button className={now ? "on" : ""} onClick={() => toggle(true)}>
-          Current moment
+          Prashna · Now
         </button>
         <button className={now ? "" : "on"} onClick={() => toggle(false)}>
           Enter birth time
@@ -140,6 +141,54 @@ export function Dialogs({ desk }: { desk: Workspace }) {
             <X />
           </button>
         </div>
+        {modal === "Tools" && (
+          <>
+            <div className="tool-grid">
+              {panelIds.map((id) => {
+                const { icon: Icon, label, hint } = panels[id];
+                return (
+                  <button key={id} onClick={() => desk.pane(id)}>
+                    <Icon />
+                    <span>
+                      {label}
+                      <small>{hint}</small>
+                    </span>
+                  </button>
+                );
+              })}
+              <button disabled={desk.picking} onClick={desk.random}>
+                <Dices />
+                <span>
+                  {desk.picking ? "Opening…" : "Practice"}
+                  <small>
+                    {desk.aa.length
+                      ? "Try an anonymous AA chart"
+                      : "Try a timed historical chart"}
+                  </small>
+                </span>
+              </button>
+            </div>
+            <div className="tool-links line wrap">
+              <button
+                onClick={() => {
+                  desk.hide(!desk.blind);
+                  dialog("");
+                }}
+              >
+                {desk.blind ? <Eye /> : <EyeOff />}
+                {desk.blind ? "Reveal identity" : "Hide identity"}
+              </button>
+              <a href="./library.html" target="_blank" rel="noopener">
+                <Library />
+                Library
+              </a>
+              <button onClick={() => dialog("Methods")}>
+                <Info />
+                Methods
+              </button>
+            </div>
+          </>
+        )}
         {modal === "Chart library" && (
           <Finder start={start} x={x} open={open} />
         )}

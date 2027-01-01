@@ -19,7 +19,7 @@ export function useWorkspace(start: Start, initial: Row) {
   const [overlay, show] = useState(false),
     [slow, restrict] = useState(true),
     [double, intersect] = useState(true);
-  const [extra, add] = useState(0),
+  const [varga, setVarga] = useState(1),
     [score, points] = useState(-1),
     [shift, adjust] = useState(0);
   const [tab, activate] = useState<ModuleId>("charts"),
@@ -50,15 +50,16 @@ export function useWorkspace(start: Start, initial: Row) {
   }, [b, geo, x]);
   const bav = useMemo(() => (geo ? bindus(x) : []), [x, geo]);
 
-  const [showCharts, toggleCharts] = useState(false);
   const [picking, setPicking] = useState(false);
   const request = useRef(0);
   // Only mount tools after their first use, then retain local controls and drafts.
   const [visited, visit] = useState<ModuleId[]>([]);
   function pane(id: ModuleId) {
     visit((ids) => (ids.includes(id) ? ids : [...ids, id]));
+    dialog("");
     activate(id);
     if (id === "transits" && tab !== id) {
+      setVarga(1);
       show(true);
       clear(false);
     }
@@ -78,10 +79,10 @@ export function useWorkspace(start: Start, initial: Row) {
     show(false);
     activate("charts");
     visit([]);
-    toggleCharts(false);
+
     switchMini(false);
     dialog("");
-    add(0);
+    setVarga(1);
     window.scrollTo(0, 0);
   }
 
@@ -130,9 +131,10 @@ export function useWorkspace(start: Start, initial: Row) {
     setT(Math.floor(time / 1000) * 1000);
   }
   const ctl = {
-    focus,
+    focus: tab === "lens" ? focus : -1,
     select: (i: number) => {
       select(i);
+      pane("lens");
       switchMini(false);
     },
     rotate,
@@ -152,7 +154,7 @@ export function useWorkspace(start: Start, initial: Row) {
       : "Unrated";
   const sensitive =
     !!geo &&
-    (!["AA", "A"].includes(row[6] ?? "") || extra === 60 || shift !== 0);
+    (!["AA", "A"].includes(row[6] ?? "") || varga === 60 || shift !== 0);
   const readingTime = stamp(b + (geo?.[2] ?? 0) * 60000);
 
   return {
@@ -179,8 +181,8 @@ export function useWorkspace(start: Start, initial: Row) {
     restrict,
     double,
     intersect,
-    extra,
-    add,
+    varga,
+    setVarga,
     score,
     points,
     shift,
@@ -211,8 +213,7 @@ export function useWorkspace(start: Start, initial: Row) {
     reliability,
     sensitive,
     readingTime,
-    showCharts,
-    toggleCharts,
+
     picking,
   };
 }

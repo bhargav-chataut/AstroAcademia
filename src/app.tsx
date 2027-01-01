@@ -125,7 +125,7 @@ function Chart({ row, d, south }: { row: Row; d: number; south: boolean }) {
                     key={j}
                     y={18 - lines.length * 6 + 13 * j}
                     fontSize={lines.length > 1 ? 10 : 12}
-                    fill="#f7f4eb"
+                    fill="var(--ink)"
                   >
                     {l}
                   </text>

@@ -1,13 +1,10 @@
 import {
-  Library,
   Plus,
-  Info,
   ChevronDown,
-  ArrowUpRight,
   Search,
+  LayoutGrid,
   Eye,
-  EyeOff,
-  Dices,
+  ArrowUpRight,
 } from "lucide-react";
 import type { Workspace } from "./useWorkspace";
 export function Header({ desk }: { desk: Workspace }) {
@@ -38,105 +35,73 @@ export function Header({ desk }: { desk: Workspace }) {
           </svg>
           AstroAcademia
         </div>
+
         <div className="line right">
-          <a
-            href="./library.html"
-            target="_blank"
-            rel="noopener"
-            title="Open library in a new tab"
-          >
-            <Library />
-            Library
-          </a>
           <button
-            onClick={() => dialog("Cast chart")}
-            className="border"
-            title="Prashna or birth chart"
+            aria-label="Find chart"
+            onClick={() => dialog("Chart library")}
           >
+            <Search />
+            <span>Find chart</span>
+          </button>
+          <button className="border" onClick={() => dialog("Cast chart")}>
             <Plus />
             New chart
           </button>
-          <button
-            className="info"
-            aria-label="Calculation notes"
-            onClick={() => dialog("Methods")}
-          >
-            <Info />
+          <button className="primary" onClick={() => dialog("Tools")}>
+            <LayoutGrid />
+            Tools
           </button>
-        </div>{" "}
+        </div>
       </nav>
     </header>
   );
 }
 export function Profile({ desk }: { desk: Workspace }) {
-  const {
-    blind,
-    hide,
-    row,
-    dialog,
-    reliability,
-    readingTime,
-    geo,
-    custom,
-    random,
-    picking,
-    aa,
-  } = desk;
+  const { blind, hide, row, dialog, readingTime, geo, custom, shift, pane } =
+    desk;
+  const [date, time] = readingTime.split(" ");
+  const pretty = new Date(date + "T00:00Z").toLocaleDateString("en-US", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
   return (
     <div className="headline">
-      <div>
-        <div className="line titleline">
-          <button className="who" onClick={() => dialog("Chart library")}>
-            <h1>{blind ? "Anonymous chart" : row[1]}</h1>
-            <ChevronDown />
-          </button>
-          <span className={"rating " + (row[6] === "AA" ? "safe" : "")}>
-            {reliability}
-          </span>
-        </div>
+      <h1>
+        <button onClick={() => dialog("Chart library")}>
+          {blind ? "Anonymous chart" : row[1]}
+          <ChevronDown />
+        </button>
+      </h1>
+      {blind ? (
+        <button className="on" onClick={() => hide(false)}>
+          <Eye />
+          Reveal identity
+        </button>
+      ) : (
         <div className="meta">
-          {blind ? (
-            "Identity hidden"
-          ) : (
-            <>
-              {row[2].replaceAll("-", " ")} <i /> {readingTime}{" "}
-              {geo && !custom ? "local" : "UT"} <i />{" "}
-              {row[5] || "Place unknown"}{" "}
-              {row[7] && (
-                <a
-                  title="Open source"
-                  href={row[7]}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <ArrowUpRight />
-                </a>
-              )}
-            </>
+          {pretty} · {time.endsWith(":00") ? time.slice(0, 5) : time}{" "}
+          {geo && !custom ? "local" : "UT"} · {row[5] || "Place unknown"}
+          {row[7] && (
+            <a
+              href={row[7]}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Birth record source"
+              title={desk.reliability}
+            >
+              <ArrowUpRight />
+            </a>
           )}
         </div>
-      </div>
-      <div className="line wrap">
-        <button className="border" onClick={() => dialog("Chart library")}>
-          <Search />
-          Find chart
+      )}
+      {shift !== 0 && (
+        <button className="on" onClick={() => pane("rectify")}>
+          Birth offset {shift}s
         </button>
-        <button className="border" onClick={() => hide(!blind)}>
-          {blind ? <Eye /> : <EyeOff />}
-          {blind ? "Reveal" : "Hide identity"}
-        </button>
-        <button
-          className="primary"
-          onClick={random}
-          disabled={picking}
-          title={
-            aa.length ? "Random AA chart" : "Random timed historical chart"
-          }
-        >
-          <Dices />
-          {picking ? "Opening…" : "Practice"}
-        </button>{" "}
-      </div>
+      )}
     </div>
   );
 }

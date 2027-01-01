@@ -2,17 +2,17 @@
 
 ## Using the workspace
 
-Open **Charts** for D1 and D9. Choose **Layers** for Blank, Isolate and bindus. **Overlay** adds moving planets to D1. Open any study module directly above the date bar. Use **Show charts** to keep the diagrams above that tool. Use **Hide charts** for more room.
+Start with **D1 · Birth chart**. Use the dropdown to switch divisions in place. Select a planet to open its D1 details, or select a sign to rotate the chart. **Layers** contains Blank, Isolate, bindus, the transit overlay and Reset.
 
-The study date, planet, extra division and birth offset follow you between modules. Notebook drafts survive module changes on the same chart. Record your entry before switching chart, changing entry type or reloading. Saved entries stay in this browser. **Library** opens separately so you can compare records without closing a draft.
+Open **Tools** to choose a study panel. Change tools from the panel dropdown or close the panel to see just the chart. The date, selected planet and birth offset carry over. Transits uses D1. Drafts survive tool changes on the same chart. Record an entry before switching profiles, changing entry type or reloading. Saved entries stay in this browser. **Tools** also opens the separate comparison library.
 
 Choose **New chart** to enter a birth time in UTC or cast Prashna for the current moment. Strength needs a chart with coordinates. Historical records in the hosted edition have signs only.
 
 ## A reading from start to finish
 
-1. Choose **Practice**. The private build draws an AA record. With no AA profiles, Practice draws a timed historical record. The app hides the name, profession, source link and previous notes. It keeps the chart, timing and age visible. This is a study aid, so someone who already knows the chart might recognize it.
+1. Choose **Tools** then **Practice**. The private build draws an AA record. With no AA profiles, Practice draws a timed historical record. The app hides the name, profession, source link and previous notes. It keeps the chart, timing and age visible. This is a study aid, so someone who already knows the chart might recognize it.
 2. Open **Layers** and click **Blank** to study the houses. Toggle it again, choose Saturn, and use **Rotate here**. A sign click moves the corresponding whole-sign house to the top. **Reset** restores the ordinary chart layers.
-3. Keep D1 and D9 in view. Add D10 when working on a career event. Select a graha to follow it across the diagrams. Open **Rectify** and move one minute either way to see whether a conclusion depends on the recorded birth time.
+3. Choose Saturn and switch from D1 to D9. Try D10 for a career event. The detail panel describes D1, even as the diagram changes. Open **Rectify** and move one minute either way to check sensitivity to the recorded birth time.
 4. Choose a study date in UT. Open **Active dashas** to see the five Vimshottari periods. In **Dashas**, choose a parent period by its name and then the next level. Try the same date in Yogini or Kaal Chakra. In **Transits**, choose a moving body and a target, then jump to the next crossing.
 5. In **Notebook**, record one falsifiable claim with a target date, reasoning and confidence. Decide the test before revealing the identity. For a tournament, specify the event, the finish required and what counts as a withdrawal.
 6. **Reveal** and check an independent event record. Save the dated evidence under Event. Reference it on the prediction and score it. Keep ambiguous cases inconclusive. Export the journal before clearing browser data. A score is a self-reviewed practice result, not evidence that astrology predicts outcomes.
@@ -24,7 +24,7 @@ The 46 choices below are organized around a single active profile and study date
 | Area | Shipped in this release | Check during review |
 | --- | --- | --- |
 | Reading · 7 | D1 labels, reference rotation, blank signs, isolation, lordship and connections, conditions, degree matching | Pick a graha and compare the highlighted signs and lens. Hover crowded labels for degrees. |
-| Divisions · 10 | D1 plus D9, one optional D3, D4, D7, D10, D12, D24, D30 or D60, shared selection | Select Saturn and then change the third chart. On small screens the charts stack. |
+| Divisions · 10 | One chart with a choice of D1, D9, D10, D3, D4, D7, D12, D24, D30 or D60 | Select Saturn and switch divisions. The highlight follows Saturn. |
 | Nakshatras · 6 | Placement table, star-lord chains, user-entered ages, Navatara, next pada boundary, Pushkara markers | Under Technique choose a star and list ages. Matching placements appear in the library. Use Transits for the next pada. |
 | Periods · 4 | Five Vimshottari levels, Yogini and experimental Kaal Chakra major periods, start and end ages | Change the date and check the active row. Compare settings before comparing dates with another tool. |
 | Gochar · 5 | D1 overlay, day/month/year navigation, slow filter, shared Jupiter and Saturn aspects, degree crossing search | Turn on transit colors and jump from a result. Recheck the moving longitude. |

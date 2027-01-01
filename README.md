@@ -1,6 +1,6 @@
 # AstroAcademia
 
-A browser-based workspace for Vedic chart study and blind prediction practice. D1 and D9 share the current planet, reference house, study date and experimental birth time. Use **Find chart** to search the atlas or **Library** to return to the original comparison interface.
+A browser-based workspace for Vedic chart study and blind prediction practice. The workspace opens on one D1 chart. Select a planet for details, switch divisions in place, or open **Tools** for timing, analysis, notes and practice. Use **Find chart** to search the atlas or **Tools** then **Library** to return to the original comparison interface.
 
 [Workspace guide, all 46 selections, calculation conventions and release plan](docs/WORKSPACE.md)
 

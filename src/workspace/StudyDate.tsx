@@ -1,9 +1,4 @@
-import {
-  ChevronLeft,
-  ChevronRight,
-  SlidersHorizontal,
-  PanelsTopLeft,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
 import { age, iso, day } from "../model";
 import type { Workspace } from "./useWorkspace";
 function step(t: number, u: string, dir: number) {
@@ -24,18 +19,7 @@ function step(t: number, u: string, dir: number) {
 }
 
 export function StudyDate({ desk }: { desk: Workspace }) {
-  const {
-    b,
-    t,
-    setT,
-    unit,
-    units,
-    shift,
-    pane,
-    tab,
-    showCharts,
-    toggleCharts,
-  } = desk;
+  const { b, t, setT, unit, units, shift, pane } = desk;
   return (
     <div className="timebar box">
       <div className="line wrap">
@@ -84,16 +68,6 @@ export function StudyDate({ desk }: { desk: Workspace }) {
           <button className="on" onClick={() => pane("rectify")}>
             <SlidersHorizontal />
             Birth offset {shift}s
-          </button>
-        )}
-        {tab !== "charts" && (
-          <button
-            className={showCharts ? "on" : "border"}
-            aria-expanded={showCharts}
-            onClick={() => toggleCharts(!showCharts)}
-          >
-            <PanelsTopLeft />
-            {showCharts ? "Hide charts" : "Show charts"}
           </button>
         )}
       </div>
