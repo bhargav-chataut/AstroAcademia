@@ -111,7 +111,7 @@ export function Diagram({
         const multi = (tags.length > 3 && i % 3 !== 0) || tags.length > 6,
           compact = tags.length > 2;
         const lines = multi ? Math.ceil(tags.length / 3) : tags.length;
-        const spacing = lines > 4 ? 10 : lines > 3 ? 14 : 16;
+        const spacing = lines > 4 ? 14 : lines > 3 ? 15 : 16;
         const top = cy - (lines * spacing) / 2 + 3;
         const score = !blank && n === 1 && scores ? scores[s] : null;
         return (
@@ -187,6 +187,9 @@ export function Diagram({
                   y={top + (row + 1) * spacing}
                   fontSize={multi ? 10 : compact ? 11 : 12}
                   data-planet={p}
+                  data-full={
+                    (!multi && !compact && p !== 9) || (i % 3 === 0 && !multi)
+                  }
                   role={t ? undefined : "button"}
                   tabIndex={t ? undefined : 0}
                   aria-label={

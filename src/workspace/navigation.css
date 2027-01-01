@@ -66,10 +66,9 @@ h1 button svg {
   gap: 22px;
 }
 .stage.paired {
-  grid-template-columns: minmax(
-      390px,
-      clamp(430px, calc(100dvh - 282px), 630px)
-    ) minmax(390px, 640px);
+  grid-template-columns:
+    minmax(390px, clamp(430px, calc(100dvh - 282px), 630px))
+    minmax(390px, 640px);
 }
 .sheet {
   padding: 10px 22px 0;
@@ -342,5 +341,16 @@ h1 button svg {
   }
   .meta {
     font-size: 0.8125rem;
+  }
+}
+@media (max-width: 480px) {
+  .map .tag[data-full="true"] {
+    font-size: 14px;
+  }
+  .map .sign {
+    font-size: 12px;
+  }
+  nav .border {
+    padding: 8px 6px;
   }
 }

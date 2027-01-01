@@ -31,6 +31,7 @@ export function PlanetLens({ desk }: { desk: Workspace }) {
     pane,
   } = desk;
   const path = activePath(b, x[1], t);
+  const placement = division(x[focus], desk.varga);
   const active = sign(x[focus]),
     target = lords[active],
     flags = status(x, speed, focus);
@@ -70,13 +71,18 @@ export function PlanetLens({ desk }: { desk: Workspace }) {
           <div className="line">
             <h2>{bodies[focus]}</h2>
             <span className="gold right">
-              {signs[active]} {angle(x[focus])}
+              D{desk.varga} · {signs[sign(placement)]} {angle(placement)}
             </span>
           </div>
           <p>
-            {mansion(x[focus])} · Pada {pada(x[focus])} · D9{" "}
-            {signs[sign(division(x[focus], 9))]}
+            D1 · {signs[active]} {angle(x[focus])} · {mansion(x[focus])} · Pada{" "}
+            {pada(x[focus])} · D9 {signs[sign(division(x[focus], 9))]}
           </p>
+          {desk.varga !== 1 && (
+            <small>
+              Conditions and connections below use the D1 birth chart.
+            </small>
+          )}
           <dl>
             {[
               ["Condition", list(flags) || "—"],
